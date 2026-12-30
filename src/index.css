@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme{
+  --color-mydesccColor : #C0C5D0 ;
+  --color-myDateColor : #6941C6 ;
+  --color-mydescColor : #667085 ;
+  --color-myTextColor : #1A1A1A;
+  --color-myDarkColor : #090D1F;
+  --spacing : 1px;
+  --font-Inter : "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
