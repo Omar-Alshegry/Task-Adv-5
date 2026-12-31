@@ -71,7 +71,7 @@ const NavBar = ({mode ,setMode} : navProps) => {
                                     
                                 </div>
                             </div>
-                            <IoClose onClick={()=> setShow(false)} className={`${mode ? "text-white" : "text-myTextColor"} absolute bottom-20 left-[50%] translate-x-[-50%] text-[32px] z-50`} />
+                            <IoClose onClick={()=> setShow(false)} className={`${mode ? "text-white" : "text-myTextColor"} absolute top-20 right-20 text-[32px] z-50`} />
                         </div>
                     ) : null
                 }
