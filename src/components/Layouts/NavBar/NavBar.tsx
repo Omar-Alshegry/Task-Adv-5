@@ -47,7 +47,7 @@ const NavBar = ({mode ,setMode} : navProps) => {
                 {
                     show ? 
                     (
-                        <div className="transition-all duration-200">
+                        <div className="relative transition-all duration-200">
                             <div className="flex flex-col items-center justify-center gap-20 w-screen h-screen bg-white dark:bg-myTextColor">
                                 <h2 className="text-myTextColor dark:text-white text-[18px] lg:text-20 font-semibold leading-24 mb-34">Omar</h2>
                                 <ul className="flex flex-col items-center gap-12">
