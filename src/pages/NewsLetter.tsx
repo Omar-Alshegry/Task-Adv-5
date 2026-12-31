@@ -34,7 +34,7 @@ const NewsLetter = () => {
                     }
                 </div>
             </div>
-            <div className="mt-32 mb-16 text-myTextColor dark:text-white flex flex-col sm:flex-row gap-16">
+            <div className="mt-32 pb-16 text-myTextColor dark:text-white flex flex-col sm:flex-row gap-16">
                 <p className="order-5 sm:order-0">© 2023</p> 
                 <p>Twitter</p> 
                 <p>LinkedIn</p> 

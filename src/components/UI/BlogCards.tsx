@@ -31,7 +31,7 @@ const BlogCards = ({id ,img , day , postDate , title , desc , categories , dir="
     ];
     if (dir === "vertical") {
         return (
-            <div onClick={handleClick} className="w-full h-full flex flex-col justify-between gap-32 cursor-pointer">
+            <div onClick={handleClick} className="w-full h-full flex flex-col justify-between gap-32 cursor-pointer shadow">
                 <img src={img} alt="blog" className="w-full max-h-350"/>
                 <div className="mb-24">
                     <div className="flex items-center gap-4 font-semibold text-[14px] text-myDateColor">{day} <div className="w-4 h-4 bg-myDateColor rounded-[50%]"></div> {postDate}</div>
@@ -58,7 +58,7 @@ const BlogCards = ({id ,img , day , postDate , title , desc , categories , dir="
         )
     }else {
         return (
-            <div onClick={handleClick} className="w-full h-full flex justify-between gap-32 cursor-pointer">
+            <div onClick={handleClick} className="w-full h-full flex justify-between gap-32 cursor-pointer shadow">
                 <img src={img} alt="blog" className="w-[60%] max-h-300"/>
                 <div className="flex flex-col justify-between">
                     <div className="mb-24">
