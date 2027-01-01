@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import HeroBlogPage from "../components/Layouts/HeroBlogPage";
 import BlogCards from "../components/UI/BlogCards";
@@ -16,6 +16,13 @@ const BlogPages = () => {
 
     const recentBlogs: blogItem[] = blogs.slice(-4);
     const [isMd, setIsMd] = useState(window.innerWidth >= 768);
+
+    const headingPagination = useRef(null)
+    const scrollToTitle = () => {
+        headingPagination.current.scrollIntoView({
+            behavior : "smooth",
+        })
+    }
 
     useEffect(() => {
         const onResize = () => setIsMd(window.innerWidth >= 768);
@@ -119,7 +126,7 @@ const BlogPages = () => {
                 </section>
 
                 <section className="container mx-auto px-12 lg:px-4 py-6 flex flex-col gap-4">
-                    <h2 className="font-semibold text-[24px] text-myTextColor dark:text-white mb-24">
+                    <h2 ref={headingPagination} className="font-semibold text-[24px] text-myTextColor dark:text-white mb-24">
                         All blog posts
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-32 auto-rows-fr">
@@ -146,7 +153,10 @@ const BlogPages = () => {
                     {totalPages > 1 && (
                         <nav className="flex items-center justify-between gap-2 mt-20 px-2 w-full">
                             <button
-                                onClick={() => dispatch(setCurrentPage(Math.max(currentPage - 1, 1)))}
+                                onClick={() => {
+                                    dispatch(setCurrentPage(Math.max(currentPage - 1, 1)))
+                                    scrollToTitle()
+                                }}
                                 disabled={currentPage === 1}
                                 aria-label="Previous page"
                                 className="flex items-center gap-8 px-4 h-9 rounded-full text-gray-600 dark:text-white text-sm disabled:opacity-40 disabled:cursor-not-allowed shrink-0 cursor-pointer"
@@ -169,7 +179,10 @@ const BlogPages = () => {
                                     return (
                                         <button
                                             key={i}
-                                            onClick={() => dispatch(setCurrentPage(page))}
+                                            onClick={() => {
+                                                dispatch(setCurrentPage(page))
+                                                scrollToTitle()
+                                            }}
                                             className={`w-40 h-40 rounded-sm flex items-center justify-center text-sm transition cursor-pointer ${
                                                 page === currentPage
                                                     ? "bg-fuchsia-50 text-myDateColor dark:text-myTextColor font-semibold shadow"
@@ -182,8 +195,10 @@ const BlogPages = () => {
                                 })}
                             </div>
                             <button
-                                onClick={() =>
+                                onClick={() =>{
                                     dispatch(setCurrentPage(Math.min(currentPage + 1, totalPages)))
+                                    scrollToTitle()
+                                }
                                 }
                                 disabled={currentPage === totalPages || totalPages === 0}
                                 aria-label="Next page"
